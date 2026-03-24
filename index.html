@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>字母与拼音启蒙练习</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: linear-gradient(135deg, #fef6e4, #dff6ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .mode-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      min-width: 220px;
+      background: #eef4ff;
+      color: #27548a;
+      border: 2px solid #c8daf7;
+    }
+
+    .mode-btn.active {
+      background: #1976d2;
+      color: #ffffff;
+      border-color: #1976d2;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 140px;
+      background: #f7f9fc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 18px;
+      color: #444;
+      font-weight: 600;
+    }
+
+    .question-box {
+      background: #fff8db;
+      border-radius: 24px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 3px dashed #ffd166;
+    }
+
+    .question-label {
+      font-size: 22px;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .big-letter {
+      font-size: 96px;
+      font-weight: 800;
+      color: #ff7b54;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .big-letter.hidden {
+      visibility: hidden;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    input[type="text"] {
+      width: 220px;
+      padding: 14px 16px;
+      font-size: 26px;
+      text-align: center;
+      border: 2px solid #cfd8dc;
+      border-radius: 16px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4dabf7;
+      box-shadow: 0 0 0 4px rgba(77, 171, 247, 0.15);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-check {
+      background: #4caf50;
+      color: white;
+    }
+
+    .btn-next {
+      background: #2196f3;
+      color: white;
+    }
+
+    .btn-read {
+      background: #ff9800;
+      color: white;
+    }
+
+    .btn-reset {
+      background: #9c27b0;
+      color: white;
+    }
+
+    .result {
+      min-height: 70px;
+      margin-top: 22px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .correct {
+      color: #2e7d32;
+    }
+
+    .wrong {
+      color: #c62828;
+    }
+
+    .hint-box {
+      margin-top: 16px;
+      background: #f4faff;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 18px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .tip-title {
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #1976d2;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .title {
+        font-size: 26px;
+      }
+
+      .big-letter {
+        font-size: 72px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        max-width: 240px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="title">字母与拼音启蒙练习</div>
+    <div class="subtitle">看大写字母，写出小写字母，并认识它在拼音中的用法</div>
+
+    <div class="top-bar">
+      <div class="card">得分：<span id="score">0</span></div>
+      <div class="card">题目数：<span id="count">0</span></div>
+      <div class="card">正确率：<span id="accuracy">0%</span></div>
+    </div>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeVisualBtn" onclick="setMode('visual')">模式一：看字母作答</button>
+      <button class="mode-btn" id="modeListenBtn" onclick="setMode('listening')">模式二：听字母作答</button>
+    </div>
+
+    <div class="question-box">
+      <div class="question-label" id="questionLabel">请写出这个大写字母对应的小写字母：</div>
+      <div class="big-letter" id="bigLetter">A</div>
+
+      <div class="input-row">
+        <input
+          id="answerInput"
+          type="text"
+          maxlength="1"
+          placeholder="请输入小写字母"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-check" onclick="checkAnswer()">提交答案</button>
+        <button class="btn-next" onclick="nextQuestion()">下一题</button>
+        <button class="btn-read" onclick="speakUppercaseLetter()">听大写字母</button>
+        <button class="btn-read" onclick="speakLowercaseLetter()">听拼音读法</button>
+        <button class="btn-read" onclick="speakHint()">听提示</button>
+        <button class="btn-reset" onclick="resetGame()">重新开始</button>
+      </div>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <div class="hint-box" id="hintBox">
+      <div class="tip-title">拼音提示</div>
+      <div id="hintText">点击“提交答案”后，这里会显示这个字母在拼音中的用法。</div>
+    </div>
+
+    <div class="footer-note">
+      温馨提示：这里的“对应”是字母形状与拼音用法对应，不是英文发音和拼音发音完全一样。
+    </div>
+  </div>
+
+  <script>
+    const letterData = [
+      { upper: "A", lower: "a", sound: "啊", hint: "a 在拼音里读“啊”，是单韵母。" },
+      { upper: "B", lower: "b", sound: "玻", hint: "b 是拼音里的声母，要和韵母组合，如 ba、bo。" },
+      { upper: "C", lower: "c", sound: "呲", hint: "c 是拼音里的声母，可组成 ca、ce、cu。" },
+      { upper: "D", lower: "d", sound: "得", hint: "d 是拼音里的声母，可组成 da、de。" },
+      { upper: "E", lower: "e", sound: "鹅", hint: "e 是拼音里的单韵母。" },
+      { upper: "F", lower: "f", sound: "佛", hint: "f 是拼音里的声母，可组成 fa、fo。" },
+      { upper: "G", lower: "g", sound: "哥", hint: "g 是拼音里的声母，可组成 ga、ge。" },
+      { upper: "H", lower: "h", sound: "喝", hint: "h 是拼音里的声母，可组成 ha、he。" },
+      { upper: "I", lower: "i", sound: "衣", hint: "i 是拼音里的单韵母。" },
+      { upper: "J", lower: "j", sound: "鸡", hint: "j 是拼音里的声母，可组成 ji、jia。" },
+      { upper: "K", lower: "k", sound: "科", hint: "k 是拼音里的声母，可组成 ka、ke。" },
+      { upper: "L", lower: "l", sound: "勒", hint: "l 是拼音里的声母，可组成 la、le。" },
+      { upper: "M", lower: "m", sound: "摸", hint: "m 是拼音里的声母，可组成 ma、me。" },
+      { upper: "N", lower: "n", sound: "讷", hint: "n 是拼音里的声母，可组成 na、ne。" },
+      { upper: "O", lower: "o", sound: "喔", hint: "o 是拼音里的单韵母。" },
+      { upper: "P", lower: "p", sound: "坡", hint: "p 是拼音里的声母，可组成 pa、po。" },
+      { upper: "Q", lower: "q", sound: "七", hint: "q 是拼音里的声母，可组成 qi、qia。" },
+      { upper: "R", lower: "r", sound: "日", hint: "r 是拼音里的声母，可组成 re、ran。" },
+      { upper: "S", lower: "s", sound: "思", hint: "s 是拼音里的声母，可组成 sa、se。" },
+      { upper: "T", lower: "t", sound: "特", hint: "t 是拼音里的声母，可组成 ta、te。" },
+      { upper: "U", lower: "u", sound: "乌", hint: "u 是拼音里的单韵母。" },
+      { upper: "V", lower: "v", sound: "迂", hint: "v 在普通拼音基础教学里一般不是重点，输入法里常用它代替 ü。" },
+      { upper: "W", lower: "w", sound: "乌", hint: "w 是拼音里的声母，可组成 wa、wo。" },
+      { upper: "X", lower: "x", sound: "西", hint: "x 是拼音里的声母，可组成 xi、xia。" },
+      { upper: "Y", lower: "y", sound: "衣", hint: "y 是拼音里的声母，可组成 ya、yi。" },
+      { upper: "Z", lower: "z", sound: "资", hint: "z 是拼音里的声母，可组成 za、ze。" }
+    ];
+
+    const modeConfig = {
+      visual: {
+        label: "请写出这个大写字母对应的小写字母：",
+        placeholder: "请输入小写字母",
+        showLetter: true
+      },
+      listening: {
+        label: "请先听大写字母的声音，再写出对应的小写拼音：",
+        placeholder: "请输入小写拼音",
+        showLetter: false
+      }
+    };
+
+    let currentQuestion = null;
+    let score = 0;
+    let total = 0;
+    let currentMode = "visual";
+
+    const questionLabelEl = document.getElementById("questionLabel");
+    const bigLetterEl = document.getElementById("bigLetter");
+    const answerInput = document.getElementById("answerInput");
+    const resultEl = document.getElementById("result");
+    const hintTextEl = document.getElementById("hintText");
+    const scoreEl = document.getElementById("score");
+    const countEl = document.getElementById("count");
+    const accuracyEl = document.getElementById("accuracy");
+    const modeVisualBtn = document.getElementById("modeVisualBtn");
+    const modeListenBtn = document.getElementById("modeListenBtn");
+
+    function getRandomQuestion() {
+      const index = Math.floor(Math.random() * letterData.length);
+      return letterData[index];
+    }
+
+    function updateStats() {
+      scoreEl.textContent = score;
+      countEl.textContent = total;
+      const accuracy = total === 0 ? 0 : Math.round((score / total) * 100);
+      accuracyEl.textContent = accuracy + "%";
+    }
+
+    function updateModeView() {
+      const config = modeConfig[currentMode];
+      questionLabelEl.textContent = config.label;
+      answerInput.placeholder = config.placeholder;
+      bigLetterEl.classList.toggle("hidden", !config.showLetter);
+      modeVisualBtn.classList.toggle("active", currentMode === "visual");
+      modeListenBtn.classList.toggle("active", currentMode === "listening");
+    }
+
+    function setMode(mode) {
+      if (!modeConfig[mode] || currentMode === mode) return;
+      currentMode = mode;
+      updateModeView();
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      currentQuestion = getRandomQuestion();
+      bigLetterEl.textContent = currentQuestion.upper;
+      updateModeView();
+      answerInput.value = "";
+      resultEl.textContent = "";
+      resultEl.className = "result";
+      hintTextEl.textContent = currentMode === "visual"
+        ? "请先回答，再查看这个字母在拼音中的用法。"
+        : "先点击“听大写字母”，听清楚后再作答。";
+      answerInput.focus();
+
+      if (currentMode === "listening") {
+        setTimeout(speakUppercaseLetter, 150);
+      }
+    }
+
+    function checkAnswer() {
+      if (!currentQuestion) return;
+
+      const userAnswer = answerInput.value.trim().toLowerCase();
+
+      if (!userAnswer) {
+        resultEl.textContent = "请先输入答案。";
+        resultEl.className = "result wrong";
+        return;
+      }
+
+      total++;
+
+      if (userAnswer === currentQuestion.lower) {
+        score++;
+        resultEl.textContent = "回答正确，真棒！";
+        resultEl.className = "result correct";
+      } else {
+        resultEl.textContent = `回答错误，正确答案是：${currentQuestion.lower}`;
+        resultEl.className = "result wrong";
+      }
+
+      hintTextEl.textContent = currentQuestion.hint;
+      updateStats();
+      speakAnswerFeedback();
+    }
+
+    function resetGame() {
+      score = 0;
+      total = 0;
+      updateStats();
+      nextQuestion();
+    }
+
+    function speakText(text, lang, rate) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持语音朗读功能。");
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = rate;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    }
+
+    function speakUppercaseLetter() {
+      if (!currentQuestion) return;
+      speakText(`大写字母 ${currentQuestion.upper}`, "en-US", 0.8);
+    }
+
+    function speakLowercaseLetter() {
+      if (!currentQuestion) return;
+      speakText(currentQuestion.sound, "zh-CN", 0.92);
+    }
+
+    function speakHint() {
+      if (!currentQuestion) return;
+      speakText(currentQuestion.hint, "zh-CN", 0.92);
+    }
+
+    function speakAnswerFeedback() {
+      if (!currentQuestion) return;
+      speakText(currentQuestion.sound, "zh-CN", 0.92);
+    }
+
+    answerInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        checkAnswer();
+      }
+    });
+
+    updateStats();
+    nextQuestion();
+  </script>
+</body>
+</html>
